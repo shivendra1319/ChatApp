@@ -18,6 +18,7 @@ const Chat = () => {
   const [messages, setMessages] = useState([]);
   const [messageInput, setMessageInput] = useState("");
   const [typingUser, setTypingUser] = useState("");
+  const [privateCurrUser,setPrivateCurrUser]=useState("");
 
   const typingTimeoutRef = useRef(null);
   const bottomRef = useRef(null);
@@ -85,6 +86,7 @@ const Chat = () => {
     );
     setActiveRoom(room);
     socket.emit("joinRoom", room._id);
+    setPrivateCurrUser(targetUser.name);
 
     // Load history from MongoDB
     const { data: history } = await axios.get(`${API}/api/messages/${room._id}?limit=20`, {
@@ -151,7 +153,7 @@ const Chat = () => {
       <div className="chatContainer" style={{ flex: 1 }}>
         <div className="header">
           <div className="nameBox">
-            {activeRoom ? "Private Chat" : "Select a user to start chatting"}
+            {activeRoom ? privateCurrUser : "Select a user to start chatting"}
             {typingUser && <small style={{ marginLeft: "12px", color: "#22c55e" }}>{typingUser}</small>}
           </div>
         </div>
